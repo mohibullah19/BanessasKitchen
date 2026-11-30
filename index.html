@@ -419,7 +419,331 @@ updateSummary();
 
 function addItem(){
 
-const name=document.getElementById("itemName").value.trim();
-const price=parseFloat(document.getElementById("itemPrice").value);
+    const name = document.getElementById("itemName").value.trim();
+    const price = parseFloat(document.getElementById("itemPrice").value);
 
-if(!name||isNaN(price))
+    if(name === "" || isNaN(price)){
+        alert("Enter an item name and price");
+        return;
+    }
+
+    menuItems.push({
+        name:name,
+        price:price
+    });
+
+    quantities[name] = 0;
+
+    if(soldItems[name] === undefined){
+        soldItems[name] = 0;
+    }
+
+    saveMenu();
+    localStorage.setItem("soldItems",JSON.stringify(soldItems));
+
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemPrice").value = "";
+
+    renderMenu();
+}
+
+function editItem(index){
+
+    const oldName = menuItems[index].name;
+
+    const newName = prompt(
+        "Edit item name",
+        menuItems[index].name
+    );
+
+    if(!newName) return;
+
+    const newPrice = parseFloat(
+        prompt(
+            "Edit price",
+            menuItems[index].price
+        )
+    );
+
+    if(isNaN(newPrice)) return;
+
+    menuItems[index] = {
+        name:newName,
+        price:newPrice
+    };
+
+    quantities[newName] =
+        quantities[oldName] || 0;
+
+    soldItems[newName] =
+        soldItems[oldName] || 0;
+
+    delete quantities[oldName];
+    delete soldItems[oldName];
+
+    saveMenu();
+
+    localStorage.setItem(
+        "soldItems",
+        JSON.stringify(soldItems)
+    );
+
+    renderMenu();
+}
+
+function deleteItem(index){
+
+    const itemName = menuItems[index].name;
+
+    if(!confirm(`Delete "${itemName}"?`)){
+        return;
+    }
+
+    menuItems.splice(index,1);
+
+    delete quantities[itemName];
+    delete soldItems[itemName];
+
+    saveMenu();
+
+    localStorage.setItem(
+        "soldItems",
+        JSON.stringify(soldItems)
+    );
+
+    renderMenu();
+}
+
+function changeQty(index, amount){
+
+    let item = menuItems[index];
+
+    quantities[item.name] =
+        Math.max(
+            0,
+            (quantities[item.name] || 0) + amount
+        );
+
+    document.getElementById(
+        `qty${index}`
+    ).innerText =
+        quantities[item.name];
+
+    calculateTotal();
+}
+
+function calculateTotal(){
+
+    let total = 0;
+
+    menuItems.forEach(item => {
+
+        total +=
+            item.price *
+            (quantities[item.name] || 0);
+
+    });
+
+    document.getElementById("total").innerText =
+        "£" + total.toFixed(2);
+
+    calculateChange();
+}
+
+function setPayment(amount){
+
+    document.getElementById(
+        "amountPaid"
+    ).value = amount;
+
+    calculateChange();
+}
+
+function calculateChange(){
+
+    const total =
+        parseFloat(
+            document
+            .getElementById("total")
+            .innerText
+            .replace("£","")
+        ) || 0;
+
+    const paid =
+        parseFloat(
+            document
+            .getElementById("amountPaid")
+            .value
+        ) || 0;
+
+    document.getElementById("change").innerText =
+        "Change: £" +
+        (paid - total).toFixed(2);
+}
+
+function completeSale(){
+
+    let currentTotal =
+        parseFloat(
+            document
+            .getElementById("total")
+            .innerText
+            .replace("£","")
+        );
+
+    if(currentTotal <= 0){
+        alert("No items selected");
+        return;
+    }
+
+    salesCount++;
+    totalTakings += currentTotal;
+
+    menuItems.forEach(item=>{
+
+        soldItems[item.name] =
+            (soldItems[item.name] || 0)
+            + (quantities[item.name] || 0);
+
+    });
+
+    localStorage.setItem(
+        "salesCount",
+        salesCount
+    );
+
+    localStorage.setItem(
+        "totalTakings",
+        totalTakings
+    );
+
+    localStorage.setItem(
+        "soldItems",
+        JSON.stringify(soldItems)
+    );
+
+    clearOrder();
+
+    updateSummary();
+
+    alert("Sale completed");
+}
+
+function clearOrder(){
+
+    menuItems.forEach(item=>{
+
+        quantities[item.name] = 0;
+
+    });
+
+    renderMenu();
+
+    document.getElementById("total").innerText =
+        "£0.00";
+
+    document.getElementById("amountPaid").value = "";
+
+    document.getElementById("change").innerText =
+        "Change: £0.00";
+}
+
+function updateSummary(){
+
+    document.getElementById(
+        "salesCount"
+    ).innerText = salesCount;
+
+    document.getElementById(
+        "totalTakings"
+    ).innerText =
+        "£" +
+        totalTakings.toFixed(2);
+
+    let html = "";
+
+    menuItems.forEach(item=>{
+
+        html += `
+        <div class="summary-item">
+            <span>${item.name}</span>
+            <strong>${soldItems[item.name] || 0}</strong>
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "itemSummary"
+    ).innerHTML = html;
+}
+
+function exportReport(){
+
+    let csv =
+        "Item,Quantity Sold\n";
+
+    menuItems.forEach(item=>{
+
+        csv += `${item.name},${soldItems[item.name] || 0}\n`;
+
+    });
+
+    csv += `\nTotal Sales,${salesCount}`;
+    csv += `\nTotal Takings,£${totalTakings.toFixed(2)}`;
+
+    let blob = new Blob(
+        [csv],
+        {type:"text/csv"}
+    );
+
+    let a =
+        document.createElement("a");
+
+    a.href =
+        URL.createObjectURL(blob);
+
+    a.download =
+        "BanessasKitchenSalesReport.csv";
+
+    a.click();
+}
+
+function resetTotals(){
+
+    if(!confirm(
+        "Reset all daily totals?"
+    )){
+        return;
+    }
+
+    salesCount = 0;
+    totalTakings = 0;
+
+    menuItems.forEach(item=>{
+
+        soldItems[item.name] = 0;
+
+    });
+
+    localStorage.setItem(
+        "salesCount",
+        salesCount
+    );
+
+    localStorage.setItem(
+        "totalTakings",
+        totalTakings
+    );
+
+    localStorage.setItem(
+        "soldItems",
+        JSON.stringify(soldItems)
+    );
+
+    updateSummary();
+}
+
+renderMenu();
+calculateTotal();
+updateSummary();
