@@ -351,8 +351,9 @@ quantities[item.name]=0;
 if(!soldItems[item.name]) soldItems[item.name]=0;
 });
 
-function saveMenu(){
-localStorage.setItem("menuItems",JSON.stringify(menuItems));
+function saveMenu() {
+    localStorage.setItem("menuItems", JSON.stringify(menuItems));
+    localStorage.setItem("soldItems", JSON.stringify(soldItems));
 }
 
 function renderMenu(){
@@ -427,10 +428,15 @@ function addItem(){
         return;
     }
 
-    menuItems.push({
-        name:name,
-        price:price
-    });
+if (menuItems.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+    alert("Item already exists");
+    return;
+}
+
+menuItems.push({
+    name,
+    price
+});
 
     quantities[name] = 0;
 
