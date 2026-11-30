@@ -325,15 +325,41 @@ Reset Daily Totals
 
 <script>
 
-let menuItems = JSON.parse(localStorage.getItem("menuItems")) || [
-{name:"Veg Samosa", price:1.00},
-{name:"Bitesize Chicken Tandoori Samosa", price:1.00},
-{name:"Meat Samosa", price:1.80},
-{name:"Samosa Chaat", price:5.00},
-{name:"Morcha Handesh", price:1.00},
-{name:"Cinnamon Handesh", price:1.00},
-{name:"Chocolate Fob", price:1.00}
-];
+let menuItems;
+let soldItems;
+
+try {
+    menuItems = JSON.parse(localStorage.getItem("menuItems"));
+
+    if (!Array.isArray(menuItems)) {
+        menuItems = [
+            {name:"Veg Samosa", price:1.00},
+            {name:"Bitesize Chicken Tandoori Samosa", price:1.00},
+            {name:"Meat Samosa", price:1.80},
+            {name:"Samosa Chaat", price:5.00},
+            {name:"Morcha Handesh", price:1.00},
+            {name:"Cinnamon Handesh", price:1.00},
+            {name:"Chocolate Fob", price:1.00}
+        ];
+    }
+
+    soldItems = JSON.parse(localStorage.getItem("soldItems")) || {};
+}
+catch(error){
+    console.error(error);
+
+    menuItems = [
+        {name:"Veg Samosa", price:1.00},
+        {name:"Bitesize Chicken Tandoori Samosa", price:1.00},
+        {name:"Meat Samosa", price:1.80},
+        {name:"Samosa Chaat", price:5.00},
+        {name:"Morcha Handesh", price:1.00},
+        {name:"Cinnamon Handesh", price:1.00},
+        {name:"Chocolate Fob", price:1.00}
+    ];
+
+    soldItems = {};
+}
 
 let quantities = {};
 
@@ -419,11 +445,27 @@ updateSummary();
 
 function addItem(){
 
-    const name = document.getElementById("itemName").value.trim();
-    const price = parseFloat(document.getElementById("itemPrice").value);
+    const name =
+        document.getElementById("itemName").value.trim();
 
-    if(name === "" || isNaN(price)){
+    const price =
+        parseFloat(
+            document.getElementById("itemPrice").value
+        );
+
+    if(!name || isNaN(price)){
         alert("Enter an item name and price");
+        return;
+    }
+
+    if(
+        menuItems.some(
+            item =>
+            item.name.toLowerCase() ===
+            name.toLowerCase()
+        )
+    ){
+        alert("Item already exists");
         return;
     }
 
@@ -433,13 +475,14 @@ function addItem(){
     });
 
     quantities[name] = 0;
-
-    if(soldItems[name] === undefined){
-        soldItems[name] = 0;
-    }
+    soldItems[name] = 0;
 
     saveMenu();
-    localStorage.setItem("soldItems",JSON.stringify(soldItems));
+
+    localStorage.setItem(
+        "soldItems",
+        JSON.stringify(soldItems)
+    );
 
     document.getElementById("itemName").value = "";
     document.getElementById("itemPrice").value = "";
