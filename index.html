@@ -3,656 +3,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#28a745">
+
+<meta name="theme-color" content="#2c3e50">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+
 <title>Banessas Kitchen Event Sales Calculator</title>
 
 <style>
+
 *{
     box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body{
     font-family:Arial,sans-serif;
-    max-width:1200px;
-    margin:0 auto;
-    padding:10px;
-    background:#f5f5f5;
+    background:#f2f2f2;
+    padding:15px;
+    max-width:700px;
+    margin:auto;
 }
 
 h1{
     text-align:center;
-    color:#333;
-    font-size:1.8rem;
+    font-size:2rem;
     margin-bottom:20px;
 }
 
-h2,h3{
-    margin-top:0;
+.section{
+    margin-bottom:16px;
 }
 
-.section{
+.card{
     background:white;
+    border-radius:15px;
     padding:15px;
-    border-radius:12px;
-    margin-bottom:15px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.12);
 }
 
 .menu-item{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:15px;
-    margin:10px 0;
-    border:1px solid #ddd;
-    border-radius:12px;
-    background:#fff;
+    gap:10px;
+}
+
+.item-details h3{
+    font-size:1.4rem;
+}
+
+.item-details p{
+    font-size:1.3rem;
+    color:#444;
 }
 
 .qty-controls{
     display:flex;
     align-items:center;
     gap:10px;
-    flex-wrap:wrap;
 }
 
-button{
+.qty{
+    min-width:30px;
+    text-align:center;
+    font-size:2rem;
+}
+
+.circle-btn{
+    width:55px;
+    height:55px;
+    border-radius:50%;
     border:none;
-    border-radius:8px;
-    padding:12px 16px;
+    font-size:2rem;
+    color:white;
     cursor:pointer;
-    min-height:48px;
-    font-size:16px;
-    font-weight:600;
-    transition:0.2s;
-}
-
-button:active{
-    transform:scale(0.98);
 }
 
 .plus{
-    background:#28a745;
-    color:white;
+    background:#28b45a;
 }
 
 .minus{
-    background:#dc3545;
-    color:white;
-}
-
-.delete-btn{
-    background:#dc3545;
-    color:white;
-}
-
-.edit-btn{
-    background:#ffc107;
-    color:black;
-}
-
-.action-btn{
-    background:#007bff;
-    color:white;
-    margin:5px;
+    background:#eb4d3d;
 }
 
 .total{
-    font-size:32px;
-    font-weight:bold;
+    background:#33475b;
+    color:white;
+    padding:20px;
     text-align:center;
-    margin:15px 0;
-    position:sticky;
-    top:0;
-    background:white;
-    z-index:100;
-    padding:15px;
+    font-size:3rem;
+    border-radius:15px;
+}
+
+.payment-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.payment-btn{
+    background:#3696d6;
+    color:white;
+    border:none;
     border-radius:12px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    padding:18px;
+    font-size:2rem;
+    cursor:pointer;
 }
 
 input{
     width:100%;
-    padding:12px;
-    margin:5px 0;
+    padding:16px;
+    font-size:1.3rem;
     border:1px solid #ccc;
-    border-radius:8px;
-    font-size:16px;
+    border-radius:12px;
+    margin-top:10px;
 }
 
-.summary-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:15px;
+.change{
+    background:white;
+    padding:20px;
+    text-align:center;
+    font-size:2rem;
+    border-radius:12px;
+    margin-top:12px;
 }
 
-.item-sales{
-    padding:8px 0;
-    border-bottom:1px solid #eee;
+.action-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:1.5rem;
+    cursor:pointer;
+    margin-top:12px;
 }
 
-.payment-buttons{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
+.complete{
+    background:#2db15d;
+}
+
+.clear{
+    background:#34495e;
+}
+
+.export{
+    background:#2db15d;
+}
+
+.reset{
+    background:#e74c3c;
+}
+
+.manage-section{
+    background:white;
+    padding:15px;
+    border-radius:15px;
     margin-bottom:15px;
 }
 
-.management-grid{
-    display:grid;
-    grid-template-columns:2fr 1fr auto;
-    gap:10px;
+.manage-buttons{
+    display:flex;
+    gap:8px;
+    margin-top:8px;
 }
 
-@media (max-width:768px){
+.small-btn{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+}
 
-    body{
-        padding:8px;
-    }
+.edit{
+    background:#f39c12;
+}
+
+.delete{
+    background:#e74c3c;
+}
+
+.add{
+    background:#2db15d;
+    width:100%;
+    margin-top:10px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:1.2rem;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+}
+
+hr{
+    margin:12px 0;
+}
+
+@media(max-width:600px){
 
     h1{
-        font-size:1.5rem;
+        font-size:1.6rem;
     }
 
-    .menu-item{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:15px;
+    .item-details h3{
+        font-size:1.2rem;
     }
 
-    .qty-controls{
-        width:100%;
-        display:grid;
-        grid-template-columns:repeat(2,1fr);
-        gap:8px;
+    .qty{
+        font-size:1.8rem;
     }
 
-    .qty-controls span{
-        grid-column:1 / -1;
-        text-align:center;
-        font-size:22px;
-        font-weight:bold;
-        padding:5px;
-    }
-
-    .plus,
-    .minus,
-    .edit-btn,
-    .delete-btn{
-        width:100%;
-    }
-
-    .action-btn{
-        width:100%;
-        margin:5px 0;
-    }
-
-    .payment-buttons{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .management-grid{
-        grid-template-columns:1fr;
-    }
-
-    .summary-grid{
-        grid-template-columns:1fr;
+    .circle-btn{
+        width:48px;
+        height:48px;
     }
 
     .total{
-        font-size:28px;
+        font-size:2.5rem;
     }
+
 }
+
 </style>
-``
 </head>
+
 <body>
 
-<h1>Banessas Kitchen Event Sales Calculator</h1>
+<h1>Banessas Kitchen<br>Event Sales Calculator</h1>
 
-<div class="section">
-    <h2>🔧 Manage Items</h2>
+<div class="manage-section">
 
-    <div class="management-grid">
-        <input id="newItemName" placeholder="Item Name">
+<h2>Manage Menu</h2>
 
-        <input id="newItemPrice"
-               type="number"
-               step="0.01"
-               placeholder="Price (£)">
+<input id="itemName" placeholder="Item name">
 
-        <button class="action-btn"
-                onclick="addItem()">
-            Add Item
-        </button>
-    </div>
-</div>
+<input id="itemPrice" type="number" step="0.01" placeholder="Price (£)">
 
-<h3>Payment</h3>
-
-<h3>Payment</h3>
-
-<div class="payment-buttons">
-    <button class="action-btn" onclick="setPayment(5)">£5</button>
-    <button class="action-btn" onclick="setPayment(10)">£10</button>
-    <button class="action-btn" onclick="setPayment(20)">£20</button>
-    <button class="action-btn" onclick="setPayment(50)">£50</button>
-</div>
-
-<br><br>
-
-<input
-type="number"
-id="paymentAmount"
-step="0.01"
-placeholder="Enter amount paid (£)"
-oninput="calculateChange()"
->
-
-<h3>
-Change: £ <span id="change">0.00</span>
-</h3>
-
-<button class="action-btn" onclick="completeSale()">
-Complete Sale
-</button>
-
-<button class="action-btn" onclick="clearCurrentOrder()">
-Clear Current Order
-</button>
+<button class="add" onclick="addItem()">Add Menu Item</button>
 
 </div>
 
-<div class="section">
+<div id="menu"></div>
 
-<h2>📊 Today's Event Summary</h2>
-
-<div class="summary-grid">
-
-<div>
-<h3>Total Sales</h3>
-<div id="salesCount">0</div>
-</div>
-
-<div>
-<h3>Total Takings</h3>
-<div>£ <span id="totalTakings">0.00</span></div>
-</div>
-
-</div>
-
-<h3>Items Sold</h3>
-
-<div id="salesBreakdown"></div>
+<div class="total" id="total">£0.00</div>
 
 <br>
 
-<button class="action-btn" onclick="exportReport()">
-📥 Export Sales Report
+<h2 style="text-align:center;">Payment</h2>
+
+<br>
+
+<div class="payment-grid">
+<button class="payment-btn" onclick="setPayment(5)">£5</button>
+<button class="payment-btn" onclick="setPayment(10)">£10</button>
+<button class="payment-btn" onclick="setPayment(20)">£20</button>
+<button class="payment-btn" onclick="setPayment(50)">£50</button>
+</div>
+
+<input
+id="amountPaid"
+type="number"
+step="0.01"
+placeholder="Enter amount paid (£)"
+oninput="calculateChange()">
+
+<div class="change" id="change">
+Change: £0.00
+</div>
+
+<button class="action-btn complete" onclick="completeSale()">
+Complete Sale
 </button>
 
-<button class="action-btn" onclick="resetDailyTotals()">
-Reset Daily Totals
+<button class="action-btn clear" onclick="clearOrder()">
+Clear Current Order
 </button>
+
+<br>
+
+<h2>📊 Today's Event Summary</h2>
+
+<div class="card">
+
+<div class="summary-item">
+<span>Total Sales</span>
+<strong id="salesCount">0</strong>
+</div>
+
+<div class="summary-item">
+<span>Total Takings</span>
+<strong id="totalTakings">£0.00</strong>
+</div>
+
+<hr>
+
+<h3>Items Sold</h3>
+
+<div id="itemSummary"></div>
 
 </div>
 
+<button class="action-btn export" onclick="exportReport()">
+📤 Export Sales Report
+</button>
+
+<button class="action-btn reset" onclick="resetTotals()">
+Reset Daily Totals
+</button>
+
 <script>
 
-let menuItems =
-JSON.parse(localStorage.getItem('menuItems')) || [
-    {name:"Veg Samosa", price:1.00},
-    {name:"Bitesize Chicken Tandoori Samosa", price:1.00},
-    {name:"Meat Samosa", price:1.80},
-    {name:"Samosa Chaat", price:5.00},
-    {name:"Morcha Handesh", price:1.00},
-    {name:"Cinnamon Handesh", price:1.00},
-    {name:"Chocolate Fob", price:1.00}
+let menuItems = JSON.parse(localStorage.getItem("menuItems")) || [
+{name:"Veg Samosa", price:1.00},
+{name:"Bitesize Chicken Tandoori Samosa", price:1.00},
+{name:"Meat Samosa", price:1.80},
+{name:"Samosa Chaat", price:5.00},
+{name:"Morcha Handesh", price:1.00},
+{name:"Cinnamon Handesh", price:1.00},
+{name:"Chocolate Fob", price:1.00}
 ];
 
-let currentOrder = {};
-let totalSales =
-parseInt(localStorage.getItem('totalSales')) || 0;
+let quantities = {};
+
+let salesCount =
+parseInt(localStorage.getItem("salesCount")) || 0;
 
 let totalTakings =
-parseFloat(localStorage.getItem('totalTakings')) || 0;
+parseFloat(localStorage.getItem("totalTakings")) || 0;
 
-let itemsSold =
-JSON.parse(localStorage.getItem('itemsSold')) || {};
+let soldItems =
+JSON.parse(localStorage.getItem("soldItems")) || {};
+
+menuItems.forEach(item=>{
+quantities[item.name]=0;
+if(!soldItems[item.name]) soldItems[item.name]=0;
+});
 
 function saveMenu(){
-    localStorage.setItem(
-        'menuItems',
-        JSON.stringify(menuItems)
-    );
+localStorage.setItem("menuItems",JSON.stringify(menuItems));
 }
 
 function renderMenu(){
 
-    const container =
-    document.getElementById('menuContainer');
+const menu=document.getElementById("menu");
 
-    container.innerHTML='';
+menu.innerHTML="";
 
-    menuItems.forEach((item,index)=>{
+menuItems.forEach((item,index)=>{
 
-        if(!currentOrder[item.name]){
-            currentOrder[item.name]=0;
-        }
+menu.innerHTML+=`
 
-        const row=document.createElement('div');
-        row.className='menu-item';
+<div class="card">
 
-        row.innerHTML=`
-            <div>
-                <strong>${item.name}</strong><br>
-                £${item.price.toFixed(2)}
-            </div>
+<div class="menu-item">
 
-            <div class="qty-controls">
+<div class="item-details">
+<h3>${item.name}</h3>
+<p>£${item.price.toFixed(2)}</p>
+</div>
 
-                <button class="minus"
-                    onclick="changeQty('${item.name}',-1)">
-                    -
-                </button>
+<div class="qty-controls">
 
-                <span id="qty-${index}">
-                    ${currentOrder[item.name]}
-                </span>
+<button class="circle-btn minus"
+onclick="changeQty(${index},-1)">
+−
+</button>
 
-                <button class="plus"
-                    onclick="changeQty('${item.name}',1)">
-                    +
-                </button>
+<div class="qty" id="qty${index}">
+${quantities[item.name]||0}
+</div>
 
-                <button class="edit-btn"
-                    onclick="editItem(${index})">
-                    Edit
-                </button>
+<button class="circle-btn plus"
+onclick="changeQty(${index},1)">
++
+</button>
 
-                <button class="delete-btn"
-                    onclick="deleteItem(${index})">
-                    Delete
-                </button>
+</div>
 
-            </div>
-        `;
+</div>
 
-        container.appendChild(row);
+<div class="manage-buttons">
 
-    });
+<button class="small-btn edit"
+onclick="editItem(${index})">
+Edit
+</button>
 
-    updateBreakdown();
-    updateTotal();
+<button class="small-btn delete"
+onclick="deleteItem(${index})">
+Delete
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+updateSummary();
 }
 
 function addItem(){
 
-    const name =
-    document.getElementById('newItemName').value.trim();
+const name=document.getElementById("itemName").value.trim();
+const price=parseFloat(document.getElementById("itemPrice").value);
 
-    const price =
-    parseFloat(
-    document.getElementById('newItemPrice').value);
-
-    if(!name || isNaN(price)){
-        alert("Enter item name and price");
-        return;
-    }
-
-    menuItems.push({
-        name,
-        price
-    });
-
-    saveMenu();
-
-    document.getElementById('newItemName').value='';
-    document.getElementById('newItemPrice').value='';
-
-    renderMenu();
-}
-
-function deleteItem(index){
-
-    if(!confirm('Delete this item?')) return;
-
-    delete currentOrder[menuItems[index].name];
-
-    menuItems.splice(index,1);
-
-    saveMenu();
-
-    renderMenu();
-}
-
-function editItem(index){
-
-    const newPrice =
-    prompt(
-      "New price (£)",
-      menuItems[index].price
-    );
-
-    if(newPrice===null) return;
-
-    menuItems[index].price =
-    parseFloat(newPrice);
-
-    saveMenu();
-
-    renderMenu();
-}
-
-function changeQty(itemName, amount){
-
-    currentOrder[itemName] =
-    Math.max(0,
-    (currentOrder[itemName] || 0)
-    + amount);
-
-    renderMenu();
-}
-
-function updateTotal(){
-
-    let total=0;
-
-    menuItems.forEach(item=>{
-
-        total +=
-        item.price *
-        (currentOrder[item.name] || 0);
-
-    });
-
-    document.getElementById('orderTotal')
-    .textContent=
-    total.toFixed(2);
-
-    calculateChange();
-}
-
-function setPayment(amount){
-
-    document.getElementById(
-        'paymentAmount'
-    ).value=amount;
-
-    calculateChange();
-}
-
-function calculateChange(){
-
-    const total =
-    parseFloat(
-        document.getElementById(
-            'orderTotal'
-        ).textContent
-    );
-
-    const paid =
-    parseFloat(
-        document.getElementById(
-            'paymentAmount'
-        ).value
-    ) || 0;
-
-    document.getElementById('change')
-    .textContent=
-    Math.max(0,paid-total)
-    .toFixed(2);
-}
-
-function clearCurrentOrder(){
-
-    currentOrder={};
-
-    renderMenu();
-
-    document.getElementById(
-        'paymentAmount'
-    ).value='';
-
-    document.getElementById(
-        'change'
-    ).textContent='0.00';
-}
-
-function completeSale(){
-
-    let orderTotal=
-    parseFloat(
-    document.getElementById(
-        'orderTotal'
-    ).textContent);
-
-    if(orderTotal<=0){
-        alert('No items selected');
-        return;
-    }
-
-    totalSales++;
-    totalTakings += orderTotal;
-
-    for(const item in currentOrder){
-
-        itemsSold[item] =
-        (itemsSold[item] || 0)
-        + currentOrder[item];
-
-    }
-
-    saveSales();
-
-    updateBreakdown();
-
-    clearCurrentOrder();
-}
-
-function saveSales(){
-
-    localStorage.setItem(
-        'totalSales',
-        totalSales
-    );
-
-    localStorage.setItem(
-        'totalTakings',
-        totalTakings
-    );
-
-    localStorage.setItem(
-        'itemsSold',
-        JSON.stringify(itemsSold)
-    );
-}
-
-function updateBreakdown(){
-
-    document.getElementById('salesCount')
-    .textContent=totalSales;
-
-    document.getElementById('totalTakings')
-    .textContent=
-    totalTakings.toFixed(2);
-
-    const breakdown=
-    document.getElementById(
-        'salesBreakdown'
-    );
-
-    breakdown.innerHTML='';
-
-    menuItems.forEach(item=>{
-
-        const sold=
-        itemsSold[item.name] || 0;
-
-        breakdown.innerHTML += `
-            <div class="item-sales">
-                ${item.name}: ${sold}
-            </div>
-        `;
-    });
-}
-
-function exportReport(){
-
-    let report =
-`Banessas Kitchen Event Sales Report
-
-Total Sales: ${totalSales}
-Total Takings: £${totalTakings.toFixed(2)}
-
-Items Sold
-
-`;
-
-    for(const item in itemsSold){
-
-        report +=
-`${item}: ${itemsSold[item]}
-`;
-
-    }
-
-    const blob =
-    new Blob([report],
-    {type:'text/plain'});
-
-    const a=
-    document.createElement('a');
-
-    a.href=
-    URL.createObjectURL(blob);
-
-    a.download=
-    'sales-report.txt';
-
-    a.click();
-}
-
-function resetDailyTotals(){
-
-    if(!confirm(
-      'Reset all daily totals?'
-    )) return;
-
-    totalSales=0;
-    totalTakings=0;
-    itemsSold={};
-
-    saveSales();
-
-    updateBreakdown();
-}
-
-renderMenu();
-
-</script>
-
-</body>
-</html>
+if(!name||isNaN(price))
