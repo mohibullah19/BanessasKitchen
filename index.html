@@ -241,7 +241,7 @@ hr{
 
 <body>
 
-<h1>Banessas Kitchen<br>Event Sales Calculator</h1>
+<h1>Banessas Kitchen Event Sales Calculator</h1>
 
 <div class="manage-section">
 
@@ -259,11 +259,11 @@ hr{
 
 <div class="total" id="total">£0.00</div>
 
-<br>
+
 
 <h2 style="text-align:center;">Payment</h2>
 
-<br>
+
 
 <div class="payment-grid">
 <button class="payment-btn" onclick="setPayment(5)">£5</button>
@@ -291,7 +291,7 @@ Complete Sale
 Clear Current Order
 </button>
 
-<br>
+
 
 <h2>📊 Today's Event Summary</h2>
 
@@ -351,9 +351,8 @@ quantities[item.name]=0;
 if(!soldItems[item.name]) soldItems[item.name]=0;
 });
 
-function saveMenu() {
-    localStorage.setItem("menuItems", JSON.stringify(menuItems));
-    localStorage.setItem("soldItems", JSON.stringify(soldItems));
+function saveMenu(){
+localStorage.setItem("menuItems",JSON.stringify(menuItems));
 }
 
 function renderMenu(){
@@ -428,15 +427,10 @@ function addItem(){
         return;
     }
 
-if (menuItems.some(item => item.name.toLowerCase() === name.toLowerCase())) {
-    alert("Item already exists");
-    return;
-}
-
-menuItems.push({
-    name,
-    price
-});
+    menuItems.push({
+        name:name,
+        price:price
+    });
 
     quantities[name] = 0;
 
@@ -753,3 +747,8 @@ function resetTotals(){
 renderMenu();
 calculateTotal();
 updateSummary();
+
+</script>
+
+</body>
+</html>
