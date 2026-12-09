@@ -385,6 +385,17 @@ onclick="changeQty(${index},1)">
 </div>
 
 <div class="action-buttons">
+<button class="small-btn"
+style="background:#3498db;color:white;"
+onclick="moveUp(${index})">
+⬆️
+</button>
+
+<button class="small-btn"
+style="background:#8e44ad;color:white;"
+onclick="moveDown(${index})">
+⬇️
+</button>
 
 <button class="small-btn edit-btn"
 onclick="editItem(${index})">
@@ -395,7 +406,6 @@ Edit
 onclick="deleteItem(${index})">
 Delete
 </button>
-
 </div>
 
 </div>
@@ -481,6 +491,26 @@ products.splice(index,1);
 saveData();
 renderProducts();
 }
+}
+
+function moveUp(index){
+    if(index === 0) return;
+
+    [products[index-1], products[index]] =
+    [products[index], products[index-1]];
+
+    saveData();
+    renderProducts();
+}
+
+function moveDown(index){
+    if(index === products.length-1) return;
+
+    [products[index+1], products[index]] =
+    [products[index], products[index+1]];
+
+    saveData();
+    renderProducts();
 }
 
 function addPayment(amount){
