@@ -348,13 +348,18 @@ parseInt(localStorage.getItem('salesCount'))||0;
 let totalTakings=
 parseFloat(localStorage.getItem('totalTakings'))||0;
 
-function saveData() {
-    localStorage.setItem("products", JSON.stringify(products));
-    localStorage.setItem("salesCount", totalSales);
-    localStorage.setItem("totalTakings", totalTakings);
+function saveData(){
+    localStorage.setItem("products",JSON.stringify(products));
+    localStorage.setItem("salesCount",totalSales);
+    localStorage.setItem("totalTakings",totalTakings);
 
-    // Store timestamp of last save
-    localStorage.setItem("lastSaved", new Date().toISOString());
+    const status = document.getElementById("saveStatus");
+    if(status){
+        status.innerText = "✅ Changes Saved";
+        setTimeout(() => {
+            status.innerText = "";
+        }, 3000);
+    }
 }
 
 function renderProducts(){
